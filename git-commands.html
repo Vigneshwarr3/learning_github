@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>We are learning Git commands</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 64px 24px;
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+        background: #faf7f2;
+        color: #221f1b;
+      }
+
+      main {
+        max-width: 640px;
+        margin: 0 auto;
+      }
+
+      h1 {
+        margin: 0 0 40px;
+        font-size: clamp(2rem, 6vw, 3rem);
+        line-height: 1.1;
+        text-wrap: balance;
+      }
+
+      dl {
+        margin: 0;
+      }
+
+      dt {
+        margin-bottom: 6px;
+      }
+
+      dd {
+        margin: 0 0 24px;
+      }
+
+      code {
+        padding: 4px 8px;
+        border-radius: 8px;
+        background: #ece6dc;
+        font-family: ui-monospace, monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>We are learning Git commands</h1>
+      <dl>
+        <dt><code>git clone &lt;url&gt;</code></dt>
+        <dd>Copy a repo from GitHub to your computer.</dd>
+
+        <dt><code>git log --oneline</code></dt>
+        <dd>List the commits, newest first, one per line.</dd>
+
+        <dt><code>git show &lt;commit&gt;</code></dt>
+        <dd>See what one commit changed. Press q to exit.</dd>
+
+        <dt><code>git fetch</code></dt>
+        <dd>Download new commits and branches without changing your files.</dd>
+
+        <dt><code>git switch &lt;branch&gt;</code></dt>
+        <dd>Move to another branch.</dd>
+
+        <dt><code>git add &lt;file&gt;</code></dt>
+        <dd>Choose what goes into the next commit.</dd>
+
+        <dt><code>git commit -m "message"</code></dt>
+        <dd>Save the chosen changes as a commit on your branch.</dd>
+
+        <dt><code>git push</code></dt>
+        <dd>Upload your commits to GitHub.</dd>
+      </dl>
+    </main>
+  </body>
+</html>
