@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>We are learning Git commands</title>
+    <title>Learning GitHub</title>
     <style>
       body {
         margin: 0;
@@ -15,27 +15,49 @@
       }
 
       main {
-        max-width: 640px;
+        max-width: 720px;
         margin: 0 auto;
       }
 
       h1 {
-        margin: 0 0 40px;
+        margin: 0 0 12px;
         font-size: clamp(2rem, 6vw, 3rem);
         line-height: 1.1;
         text-wrap: balance;
       }
 
-      dl {
+      h2 {
+        margin: 48px 0 16px;
+        font-size: 1.5rem;
+      }
+
+      .intro {
         margin: 0;
+        color: #5c554b;
       }
 
-      dt {
-        margin-bottom: 6px;
+      table {
+        width: 100%;
+        border-collapse: collapse;
       }
 
-      dd {
-        margin: 0 0 24px;
+      th,
+      td {
+        padding: 12px 12px 12px 0;
+        border-bottom: 1px solid #e2dacd;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #5c554b;
+      }
+
+      td:first-child {
+        white-space: nowrap;
       }
 
       code {
@@ -43,37 +65,135 @@
         border-radius: 8px;
         background: #ece6dc;
         font-family: ui-monospace, monospace;
+        font-size: 0.9em;
+      }
+
+      .note {
+        margin: 16px 0 0;
+        padding: 12px 16px;
+        border-left: 4px solid #c9a66b;
+        border-radius: 4px;
+        background: #f1ebdf;
+      }
+
+      ol {
+        padding-left: 24px;
+      }
+
+      li {
+        margin-bottom: 12px;
+      }
+
+      @media (max-width: 560px) {
+        td:first-child {
+          white-space: normal;
+        }
       }
     </style>
   </head>
   <body>
     <main>
-      <h1>We are learning Git commands</h1>
-      <dl>
-        <dt><code>git clone &lt;url&gt;</code></dt>
-        <dd>Copy a repo from GitHub to your computer.</dd>
+      <h1>Learning GitHub</h1>
+      <p class="intro">Notes I'm collecting while learning Git and GitHub through this repository.</p>
 
-        <dt><code>git log --oneline</code></dt>
-        <dd>List the commits, newest first, one per line.</dd>
+      <h2>Getting started</h2>
+      <table>
+        <thead>
+          <tr><th>Command</th><th>What it does</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>git clone URL [localname]</code></td>
+            <td>Clones a repo created on github.com. Optionally provide a <code>localname</code> for the folder; otherwise the directory is named after the repo.</td>
+          </tr>
+          <tr>
+            <td><code>git status</code></td>
+            <td>Shows the current state of the local repo: untracked files, files in the staging area, etc.</td>
+          </tr>
+        </tbody>
+      </table>
 
-        <dt><code>git show &lt;commit&gt;</code></dt>
-        <dd>See what one commit changed. Press q to exit.</dd>
+      <h2>Branches</h2>
+      <table>
+        <thead>
+          <tr><th>Command</th><th>What it does</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>git branch -m [branch name]</code></td>
+            <td>Renames the branch you are currently working on.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note"><strong>TODO:</strong> Figure out how to create a branch. Is it only done on github.com?</p>
 
-        <dt><code>git fetch</code></dt>
-        <dd>Download new commits and branches without changing your files.</dd>
+      <h2>Staging and committing</h2>
+      <table>
+        <thead>
+          <tr><th>Command</th><th>What it does</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>git add</code></td>
+            <td>Tells Git that new files or edits belong to the repo, moving them to the tracked/staged state.</td>
+          </tr>
+          <tr>
+            <td><code>git add -u .</code></td>
+            <td>Stages updated files in the current directory (and below).</td>
+          </tr>
+          <tr>
+            <td><code>git add -u :/</code></td>
+            <td>Stages updated files in the whole repository.</td>
+          </tr>
+          <tr>
+            <td><code>git commit -m [commit message]</code></td>
+            <td>Commits the staged changes locally. This does <strong>not</strong> push them to the remote repo on github.com.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note"><code>-u</code> is short for <code>--update</code>.</p>
 
-        <dt><code>git switch &lt;branch&gt;</code></dt>
-        <dd>Move to another branch.</dd>
+      <h2>Inspecting and undoing changes</h2>
+      <table>
+        <thead>
+          <tr><th>Command</th><th>What it does</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>git diff</code></td>
+            <td>Shows changes that were made or edited but not yet added or committed.</td>
+          </tr>
+          <tr>
+            <td><code>git restore [filename]</code></td>
+            <td>Discards changes in the working directory. <code>git checkout</code> also works, but it is the older, more confusing way, so prefer <code>restore</code>.</td>
+          </tr>
+          <tr>
+            <td><code>git log</code></td>
+            <td>Lists all commits and their IDs. Useful for rolling back far into the past.</td>
+          </tr>
+          <tr>
+            <td><code>git show HEAD</code></td>
+            <td>Shows the description and changes of just the last commit.</td>
+          </tr>
+        </tbody>
+      </table>
 
-        <dt><code>git add &lt;file&gt;</code></dt>
-        <dd>Choose what goes into the next commit.</dd>
-
-        <dt><code>git commit -m "message"</code></dt>
-        <dd>Save the chosen changes as a commit on your branch.</dd>
-
-        <dt><code>git push</code></dt>
-        <dd>Upload your commits to GitHub.</dd>
-      </dl>
+      <h2>How a pull request works</h2>
+      <p>
+        A pull request (PR) is a GitHub feature, not a Git command. It asks the
+        owners of a repo to review your changes and merge them from your branch
+        into another branch, usually <code>main</code>. It is how teams discuss
+        and check work before it becomes part of the main code.
+      </p>
+      <ol>
+        <li><strong>Branch:</strong> do your work on a separate branch so <code>main</code> stays untouched.</li>
+        <li><strong>Commit:</strong> save your changes with <code>git add</code> and <code>git commit</code>.</li>
+        <li><strong>Push:</strong> upload the branch to GitHub with <code>git push</code>.</li>
+        <li><strong>Open the PR:</strong> on github.com (or with <code>gh pr create</code>), choose the base branch to merge into and the branch that holds your changes, then add a title and description.</li>
+        <li><strong>Review:</strong> others read the diff, leave comments, and may request changes. If you push more commits to the same branch, the PR updates automatically.</li>
+        <li><strong>Merge:</strong> once approved and any checks pass, the PR is merged and its commits become part of the base branch.</li>
+      </ol>
+      <p class="note">A PR is only a proposal until someone merges it. Opening one does not change <code>main</code>.</p>
     </main>
   </body>
 </html>
