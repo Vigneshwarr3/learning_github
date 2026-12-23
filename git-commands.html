@@ -3,97 +3,203 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
     <title>Learning GitHub</title>
     <style>
+      :root {
+        color-scheme: dark;
+        --page: #161412;
+        --row: #211e1b;
+        --row-hover: #2b2723;
+        --chip: #36312c;
+        --text: #f5f0e8;
+        --text-soft: #b8afa3;
+        --accent: #ff8a66;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
       body {
         margin: 0;
-        padding: 64px 24px;
+        padding: clamp(48px, 10vw, 112px) 24px;
         font-family: system-ui, sans-serif;
         line-height: 1.5;
-        background: #faf7f2;
-        color: #221f1b;
+        background: var(--page);
+        color: var(--text);
       }
 
       main {
-        max-width: 720px;
+        max-width: 800px;
         margin: 0 auto;
       }
 
       h1 {
-        margin: 0 0 12px;
-        font-size: clamp(2rem, 6vw, 3rem);
-        line-height: 1.1;
-        text-wrap: balance;
+        margin: 0 0 20px;
+        font-size: clamp(2.5rem, 8vw, 4.5rem);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.035em;
+      }
+
+      h1 span {
+        color: var(--accent);
       }
 
       h2 {
-        margin: 48px 0 16px;
+        margin: 64px 0 16px;
         font-size: 1.5rem;
+        line-height: 1.2;
+        letter-spacing: -0.015em;
+        text-wrap: balance;
+      }
+
+      p {
+        max-width: 65ch;
+        text-wrap: pretty;
       }
 
       .intro {
         margin: 0;
-        color: #5c554b;
+        font-size: 1.125rem;
+        color: var(--text-soft);
       }
 
       table {
         width: 100%;
-        border-collapse: collapse;
-      }
-
-      th,
-      td {
-        padding: 12px 12px 12px 0;
-        border-bottom: 1px solid #e2dacd;
-        text-align: left;
-        vertical-align: top;
+        table-layout: fixed;
+        border-collapse: separate;
+        border-spacing: 0 4px;
       }
 
       th {
-        font-size: 0.85rem;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-        color: #5c554b;
+        padding: 0 20px 4px;
+        font-size: 0.875rem;
+        font-weight: 400;
+        text-align: left;
+        color: var(--text-soft);
+      }
+
+      th:first-child {
+        width: 22rem;
+      }
+
+      td {
+        padding: 16px 20px;
+        vertical-align: baseline;
+        background: var(--row);
+        color: var(--text-soft);
+        transition: background-color 150ms ease;
       }
 
       td:first-child {
-        white-space: nowrap;
+        border-radius: 8px 0 0 8px;
+        color: var(--text);
+      }
+
+      td:last-child {
+        border-radius: 0 8px 8px 0;
       }
 
       code {
-        padding: 4px 8px;
-        border-radius: 8px;
-        background: #ece6dc;
-        font-family: ui-monospace, monospace;
+        padding: 2px 6px;
+        border-radius: 6px;
+        background: var(--chip);
+        color: var(--text);
+        font-family: ui-monospace, Menlo, Consolas, monospace;
         font-size: 0.9em;
+        white-space: nowrap;
+      }
+
+      /* Commands in the first column sit straight on the row */
+      td:first-child code {
+        padding: 0;
+        background: none;
+        font-size: 1rem;
+        font-weight: 600;
+        white-space: normal;
+      }
+
+      /* The part you replace with your own value */
+      var {
+        color: var(--accent);
+        font-style: normal;
+        font-weight: 400;
+      }
+
+      strong {
+        color: var(--text);
       }
 
       .note {
-        margin: 16px 0 0;
-        padding: 12px 16px;
-        border-left: 4px solid #c9a66b;
-        border-radius: 4px;
-        background: #f1ebdf;
+        max-width: none;
+        margin: 12px 0 0;
+        padding: 14px 20px;
+        border-radius: 8px;
+        background: #35211a;
+        color: #e8c9bb;
       }
 
       ol {
-        padding-left: 24px;
+        display: grid;
+        gap: 14px;
+        max-width: 65ch;
+        margin: 24px 0;
+        padding-left: 28px;
+        color: var(--text-soft);
       }
 
       li {
-        margin-bottom: 12px;
+        padding-left: 6px;
       }
 
-      @media (max-width: 560px) {
+      li::marker {
+        color: var(--accent);
+        font-weight: 600;
+      }
+
+      @media (hover: hover) {
+        tr:hover td {
+          background: var(--row-hover);
+        }
+      }
+
+      /* Stack each command above its meaning on small screens */
+      @media (max-width: 720px) {
+        table,
+        tbody {
+          display: block;
+        }
+
+        thead {
+          display: none;
+        }
+
+        tr {
+          display: block;
+          margin-bottom: 4px;
+        }
+
+        td {
+          display: block;
+          padding: 0 16px 16px;
+        }
+
         td:first-child {
-          white-space: normal;
+          padding: 16px 16px 4px;
+          border-radius: 8px 8px 0 0;
+        }
+
+        td:last-child {
+          border-radius: 0 0 8px 8px;
         }
       }
     </style>
   </head>
   <body>
     <main>
-      <h1>Learning GitHub</h1>
+      <h1>Learning <span>GitHub</span></h1>
       <p class="intro">Notes I'm collecting while learning Git and GitHub through this repository.</p>
 
       <h2>Getting started</h2>
@@ -103,12 +209,16 @@
         </thead>
         <tbody>
           <tr>
-            <td><code>git clone URL [localname]</code></td>
+            <td><code>git clone <var>URL [localname]</var></code></td>
             <td>Clones a repo created on github.com. Optionally provide a <code>localname</code> for the folder; otherwise the directory is named after the repo.</td>
           </tr>
           <tr>
             <td><code>git status</code></td>
             <td>Shows the current state of the local repo: untracked files, files in the staging area, etc.</td>
+          </tr>
+          <tr>
+            <td><code>git fetch</code></td>
+            <td>Downloads new commits and branches without changing your files.</td>
           </tr>
         </tbody>
       </table>
@@ -120,8 +230,12 @@
         </thead>
         <tbody>
           <tr>
-            <td><code>git branch -m [branch name]</code></td>
+            <td><code>git branch -m <var>[branch name]</var></code></td>
             <td>Renames the branch you are currently working on.</td>
+          </tr>
+          <tr>
+            <td><code>git switch <var>[branch name]</var></code></td>
+            <td>Moves to another branch.</td>
           </tr>
         </tbody>
       </table>
@@ -146,8 +260,12 @@
             <td>Stages updated files in the whole repository.</td>
           </tr>
           <tr>
-            <td><code>git commit -m [commit message]</code></td>
+            <td><code>git commit -m <var>[commit message]</var></code></td>
             <td>Commits the staged changes locally. This does <strong>not</strong> push them to the remote repo on github.com.</td>
+          </tr>
+          <tr>
+            <td><code>git push</code></td>
+            <td>Uploads your commits to GitHub.</td>
           </tr>
         </tbody>
       </table>
@@ -164,7 +282,7 @@
             <td>Shows changes that were made or edited but not yet added or committed.</td>
           </tr>
           <tr>
-            <td><code>git restore [filename]</code></td>
+            <td><code>git restore <var>[filename]</var></code></td>
             <td>Discards changes in the working directory. <code>git checkout</code> also works, but it is the older, more confusing way, so prefer <code>restore</code>.</td>
           </tr>
           <tr>
@@ -172,8 +290,16 @@
             <td>Lists all commits and their IDs. Useful for rolling back far into the past.</td>
           </tr>
           <tr>
+            <td><code>git log --oneline</code></td>
+            <td>Lists the commits, newest first, one per line.</td>
+          </tr>
+          <tr>
             <td><code>git show HEAD</code></td>
             <td>Shows the description and changes of just the last commit.</td>
+          </tr>
+          <tr>
+            <td><code>git show <var>[commit ID]</var></code></td>
+            <td>Shows what one commit changed. Press q to exit.</td>
           </tr>
         </tbody>
       </table>
