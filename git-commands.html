@@ -4,13 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="dark">
-    <title>We are learning Git commands</title>
+    <title>Learning GitHub</title>
     <style>
       :root {
         color-scheme: dark;
         --page: #161412;
         --row: #211e1b;
         --row-hover: #2b2723;
+        --chip: #36312c;
         --text: #f5f0e8;
         --text-soft: #b8afa3;
         --accent: #ff8a66;
@@ -35,8 +36,7 @@
       }
 
       h1 {
-        max-width: 12ch;
-        margin: 0 0 clamp(32px, 6vw, 56px);
+        margin: 0 0 20px;
         font-size: clamp(2.5rem, 8vw, 4.5rem);
         font-weight: 700;
         line-height: 1;
@@ -47,41 +47,78 @@
         color: var(--accent);
       }
 
-      dl {
-        display: grid;
-        gap: 4px;
-        margin: 0;
+      h2 {
+        margin: 64px 0 16px;
+        font-size: 1.5rem;
+        line-height: 1.2;
+        letter-spacing: -0.015em;
+        text-wrap: balance;
       }
 
-      .command {
-        display: grid;
-        grid-template-columns: 17rem 1fr;
-        gap: 4px 24px;
-        align-items: baseline;
-        padding: 18px 20px;
-        border-radius: 8px;
-        background: var(--row);
-        transition: background-color 150ms ease;
-      }
-
-      .command:first-child {
-        border-radius: 12px 12px 8px 8px;
-      }
-
-      .command:last-child {
-        border-radius: 8px 8px 12px 12px;
-      }
-
-      dd {
-        margin: 0;
-        color: var(--text-soft);
+      p {
+        max-width: 65ch;
         text-wrap: pretty;
       }
 
+      .intro {
+        margin: 0;
+        font-size: 1.125rem;
+        color: var(--text-soft);
+      }
+
+      table {
+        width: 100%;
+        table-layout: fixed;
+        border-collapse: separate;
+        border-spacing: 0 4px;
+      }
+
+      th {
+        padding: 0 20px 4px;
+        font-size: 0.875rem;
+        font-weight: 400;
+        text-align: left;
+        color: var(--text-soft);
+      }
+
+      th:first-child {
+        width: 22rem;
+      }
+
+      td {
+        padding: 16px 20px;
+        vertical-align: baseline;
+        background: var(--row);
+        color: var(--text-soft);
+        transition: background-color 150ms ease;
+      }
+
+      td:first-child {
+        border-radius: 8px 0 0 8px;
+        color: var(--text);
+      }
+
+      td:last-child {
+        border-radius: 0 8px 8px 0;
+      }
+
       code {
+        padding: 2px 6px;
+        border-radius: 6px;
+        background: var(--chip);
+        color: var(--text);
         font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 0.9em;
+        white-space: nowrap;
+      }
+
+      /* Commands in the first column sit straight on the row */
+      td:first-child code {
+        padding: 0;
+        background: none;
         font-size: 1rem;
         font-weight: 600;
+        white-space: normal;
       }
 
       /* The part you replace with your own value */
@@ -91,57 +128,198 @@
         font-weight: 400;
       }
 
+      strong {
+        color: var(--text);
+      }
+
+      .note {
+        max-width: none;
+        margin: 12px 0 0;
+        padding: 14px 20px;
+        border-radius: 8px;
+        background: #35211a;
+        color: #e8c9bb;
+      }
+
+      ol {
+        display: grid;
+        gap: 14px;
+        max-width: 65ch;
+        margin: 24px 0;
+        padding-left: 28px;
+        color: var(--text-soft);
+      }
+
+      li {
+        padding-left: 6px;
+      }
+
+      li::marker {
+        color: var(--accent);
+        font-weight: 600;
+      }
+
       @media (hover: hover) {
-        .command:hover {
+        tr:hover td {
           background: var(--row-hover);
         }
       }
 
-      @media (max-width: 640px) {
-        .command {
-          grid-template-columns: 1fr;
-          padding: 16px;
+      /* Stack each command above its meaning on small screens */
+      @media (max-width: 720px) {
+        table,
+        tbody {
+          display: block;
+        }
+
+        thead {
+          display: none;
+        }
+
+        tr {
+          display: block;
+          margin-bottom: 4px;
+        }
+
+        td {
+          display: block;
+          padding: 0 16px 16px;
+        }
+
+        td:first-child {
+          padding: 16px 16px 4px;
+          border-radius: 8px 8px 0 0;
+        }
+
+        td:last-child {
+          border-radius: 0 0 8px 8px;
         }
       }
     </style>
   </head>
   <body>
     <main>
-      <h1>We are learning <span>Git</span> commands</h1>
-      <dl>
-        <div class="command">
-          <dt><code>git clone <var>&lt;url&gt;</var></code></dt>
-          <dd>Copy a repo from GitHub to your computer.</dd>
-        </div>
-        <div class="command">
-          <dt><code>git log --oneline</code></dt>
-          <dd>List the commits, newest first, one per line.</dd>
-        </div>
-        <div class="command">
-          <dt><code>git show <var>&lt;commit&gt;</var></code></dt>
-          <dd>See what one commit changed. Press q to exit.</dd>
-        </div>
-        <div class="command">
-          <dt><code>git fetch</code></dt>
-          <dd>Download new commits and branches without changing your files.</dd>
-        </div>
-        <div class="command">
-          <dt><code>git switch <var>&lt;branch&gt;</var></code></dt>
-          <dd>Move to another branch.</dd>
-        </div>
-        <div class="command">
-          <dt><code>git add <var>&lt;file&gt;</var></code></dt>
-          <dd>Choose what goes into the next commit.</dd>
-        </div>
-        <div class="command">
-          <dt><code>git commit -m <var>"message"</var></code></dt>
-          <dd>Save the chosen changes as a commit on your branch.</dd>
-        </div>
-        <div class="command">
-          <dt><code>git push</code></dt>
-          <dd>Upload your commits to GitHub.</dd>
-        </div>
-      </dl>
+      <h1>Learning <span>GitHub</span></h1>
+      <p class="intro">Notes I'm collecting while learning Git and GitHub through this repository.</p>
+
+      <h2>Getting started</h2>
+      <table>
+        <thead>
+          <tr><th>Command</th><th>What it does</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>git clone <var>URL [localname]</var></code></td>
+            <td>Clones a repo created on github.com. Optionally provide a <code>localname</code> for the folder; otherwise the directory is named after the repo.</td>
+          </tr>
+          <tr>
+            <td><code>git status</code></td>
+            <td>Shows the current state of the local repo: untracked files, files in the staging area, etc.</td>
+          </tr>
+          <tr>
+            <td><code>git fetch</code></td>
+            <td>Downloads new commits and branches without changing your files.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Branches</h2>
+      <table>
+        <thead>
+          <tr><th>Command</th><th>What it does</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>git branch -m <var>[branch name]</var></code></td>
+            <td>Renames the branch you are currently working on.</td>
+          </tr>
+          <tr>
+            <td><code>git switch <var>[branch name]</var></code></td>
+            <td>Moves to another branch.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note"><strong>TODO:</strong> Figure out how to create a branch. Is it only done on github.com?</p>
+
+      <h2>Staging and committing</h2>
+      <table>
+        <thead>
+          <tr><th>Command</th><th>What it does</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>git add</code></td>
+            <td>Tells Git that new files or edits belong to the repo, moving them to the tracked/staged state.</td>
+          </tr>
+          <tr>
+            <td><code>git add -u .</code></td>
+            <td>Stages updated files in the current directory (and below).</td>
+          </tr>
+          <tr>
+            <td><code>git add -u :/</code></td>
+            <td>Stages updated files in the whole repository.</td>
+          </tr>
+          <tr>
+            <td><code>git commit -m <var>[commit message]</var></code></td>
+            <td>Commits the staged changes locally. This does <strong>not</strong> push them to the remote repo on github.com.</td>
+          </tr>
+          <tr>
+            <td><code>git push</code></td>
+            <td>Uploads your commits to GitHub.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note"><code>-u</code> is short for <code>--update</code>.</p>
+
+      <h2>Inspecting and undoing changes</h2>
+      <table>
+        <thead>
+          <tr><th>Command</th><th>What it does</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>git diff</code></td>
+            <td>Shows changes that were made or edited but not yet added or committed.</td>
+          </tr>
+          <tr>
+            <td><code>git restore <var>[filename]</var></code></td>
+            <td>Discards changes in the working directory. <code>git checkout</code> also works, but it is the older, more confusing way, so prefer <code>restore</code>.</td>
+          </tr>
+          <tr>
+            <td><code>git log</code></td>
+            <td>Lists all commits and their IDs. Useful for rolling back far into the past.</td>
+          </tr>
+          <tr>
+            <td><code>git log --oneline</code></td>
+            <td>Lists the commits, newest first, one per line.</td>
+          </tr>
+          <tr>
+            <td><code>git show HEAD</code></td>
+            <td>Shows the description and changes of just the last commit.</td>
+          </tr>
+          <tr>
+            <td><code>git show <var>[commit ID]</var></code></td>
+            <td>Shows what one commit changed. Press q to exit.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>How a pull request works</h2>
+      <p>
+        A pull request (PR) is a GitHub feature, not a Git command. It asks the
+        owners of a repo to review your changes and merge them from your branch
+        into another branch, usually <code>main</code>. It is how teams discuss
+        and check work before it becomes part of the main code.
+      </p>
+      <ol>
+        <li><strong>Branch:</strong> do your work on a separate branch so <code>main</code> stays untouched.</li>
+        <li><strong>Commit:</strong> save your changes with <code>git add</code> and <code>git commit</code>.</li>
+        <li><strong>Push:</strong> upload the branch to GitHub with <code>git push</code>.</li>
+        <li><strong>Open the PR:</strong> on github.com (or with <code>gh pr create</code>), choose the base branch to merge into and the branch that holds your changes, then add a title and description.</li>
+        <li><strong>Review:</strong> others read the diff, leave comments, and may request changes. If you push more commits to the same branch, the PR updates automatically.</li>
+        <li><strong>Merge:</strong> once approved and any checks pass, the PR is merged and its commits become part of the base branch.</li>
+      </ol>
+      <p class="note">A PR is only a proposal until someone merges it. Opening one does not change <code>main</code>.</p>
     </main>
   </body>
 </html>
